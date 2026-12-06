@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A small curated shop with an interactive shopping cart.">
+  <meta name="theme-color" content="#101b35">
+  <title>Form & Found — Curated Everyday Goods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Form and Found home">
+        <span class="brand-mark">F.</span>
+        <span>form & found<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#shop">Shop</a>
+        <a href="#about">Our approach</a>
+      </nav>
+      <a class="cart-jump" href="#cart" aria-label="Go to shopping cart">
+        <span class="cart-icon" aria-hidden="true">▢</span>
+        <span>Bag</span>
+        <span class="cart-count" id="header-cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> OBJECTS FOR EVERYDAY LIVING</p>
+          <h1>Good things.<br><span>Thoughtfully found.</span></h1>
+          <p>A considered collection of useful, beautiful things for your desk, your home, and everywhere in between.</p>
+          <a class="hero-link" href="#shop">Explore the collection <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-label="Illustration of curated everyday products">
+          <div class="art-sun"></div>
+          <div class="art-card art-card-back"><span>FORM<br>& FOUND</span></div>
+          <div class="art-vase"><div class="vase-neck"></div></div>
+          <div class="art-book"><span>THE<br>GOOD<br>EDIT</span></div>
+          <div class="art-orbit"></div>
+          <span class="art-caption">THE EVERYDAY EDIT · VOL. 01</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-section container" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Little things, <span>big joy.</span></h2>
+        </div>
+        <p class="section-side-note">A few favourites to make<br>your everyday feel special.</p>
+      </div>
+
+      <div class="shop-layout">
+        <div class="catalogue-column">
+          <div class="catalogue-toolbar">
+            <span id="product-count">8 OBJECTS</span>
+            <label class="sr-only" for="category-filter">Filter products by category</label>
+            <select id="category-filter" aria-label="Filter products by category">
+              <option value="all">All objects</option>
+              <option value="Desk">Desk</option>
+              <option value="Home">Home</option>
+              <option value="Carry">Carry</option>
+              <option value="Lifestyle">Lifestyle</option>
+            </select>
+          </div>
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        </div>
+
+        <aside class="cart-panel" id="cart" aria-labelledby="cart-title">
+          <div class="cart-heading">
+            <div>
+              <p class="eyebrow">YOUR SELECTION</p>
+              <h2 id="cart-title">Your bag<span>.</span></h2>
+            </div>
+            <span class="bag-count" id="cart-item-label">0 ITEMS</span>
+          </div>
+          <div class="cart-items" id="cart-items">
+            <div class="cart-empty">
+              <span class="empty-bag" aria-hidden="true">＋</span>
+              <h3>Your bag is waiting.</h3>
+              <p>Add something lovely from the collection.</p>
+            </div>
+          </div>
+          <div class="cart-summary">
+            <div class="summary-row"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+            <div class="summary-row"><span>Delivery</span><strong id="delivery">₹0.00</strong></div>
+            <div class="delivery-note" id="delivery-note">Add items to see delivery details.</div>
+            <div class="summary-total"><span>Total</span><strong id="grand-total">₹0.00</strong></div>
+            <button class="checkout-button" id="checkout-button" type="button" disabled>Preview checkout <span aria-hidden="true">↗</span></button>
+            <p class="checkout-disclaimer">Demo checkout · No payment is collected</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about">
+      <div class="container about-inner">
+        <span class="about-star" aria-hidden="true">✳</span>
+        <p>Less, but better. A small edit of everyday objects chosen to be useful, lasting, and a little delightful.</p>
+        <span class="about-label">THE FORM & FOUND EDIT</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">F.</span><span>form & found<span class="brand-dot">.</span></span></a>
+    <span>© <span id="year"></span> FORM & FOUND</span>
+    <span>MADE FOR EVERYDAY <span class="footer-star">✳</span></span>
+  </footer>
+
+  <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <span class="dialog-mark">F.</span>
+      <button class="dialog-close" id="close-dialog" type="button" aria-label="Close checkout preview">×</button>
+    </div>
+    <p class="eyebrow">ORDER SUMMARY · DEMO</p>
+    <h2 id="dialog-title">Looking good<span>.</span></h2>
+    <p class="dialog-intro">Here's a preview of your selection. This is a practice checkout — no payment will be taken.</p>
+    <div class="dialog-items" id="dialog-items"></div>
+    <div class="dialog-totals">
+      <div class="summary-row"><span>Subtotal</span><strong id="dialog-subtotal">₹0.00</strong></div>
+      <div class="summary-row"><span>Delivery</span><strong id="dialog-delivery">₹0.00</strong></div>
+      <div class="summary-total"><span>Order total</span><strong id="dialog-total">₹0.00</strong></div>
+    </div>
+    <div class="demo-notice"><span>✓</span> Demo only — no payment details requested or collected.</div>
+    <button class="dialog-done" id="done-dialog" type="button">Continue browsing</button>
+  </dialog>
+</body>
+</html>
